@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday My Jenny 🎂</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff006e, #ffbe0b, #8338ec, #3a86ff);
+    background-size: 400% 400%;
+    animation: bgMove 10s infinite;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.page {
+    min-height: 100vh;
+    padding: 30px 20px;
+}
+
+.hidden { display: none; }
+
+.container {
+    max-width: 800px;
+    margin: auto;
+}
+
+.card {
+    background: rgba(255,255,255,0.25);
+    padding: 30px;
+    border-radius: 30px;
+    margin: 25px auto;
+}
+
+button {
+    background: linear-gradient(45deg, #ffd700, #ff8c00);
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+    font-weight: bold;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+/* Glowing Name */
+.glow {
+    font-size: 44px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #fff, 0 0 20px #ff4d6d, 0 0 30px #ff4d6d;
+    }
+    to {
+        text-shadow: 0 0 20px #fff, 0 0 40px #ffd700, 0 0 60px #ffd700;
+    }
+}
+
+.heart {
+    font-size: 55px;
+    animation: beat 1.5s infinite;
+}
+
+@keyframes beat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+}
+
+#typedText {
+    font-size: 18px;
+    line-height: 1.9;
+    min-height: 300px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎶 HAPPY BIRTHDAY MUSIC -->
+<audio id="music" loop>
+    <source src="https://www.soundjay.com/human/sounds/happy-birthday-01.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+    <div class="container">
+        <h1>🎉 Welcome <span class="glow">Jenny</span> 🎉</h1>
+        <p>Tap anywhere once to start the music 🎶</p>
+
+        <div class="card">
+            <h2>💌 Tap for Love</h2>
+            <button onclick="toggleMsg()">Click Me 💕</button>
+            <p id="loveMsg" class="hidden">
+                You are my happiness, my peace, and my forever 🌸
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>🎁 Clickable Love Notes</h2>
+            <button onclick="alert('You are my avdatya bayko ❤️')">Message 1</button>
+            <button onclick="alert('You make every ordinary day feel special ✨')">Message 2</button>
+            <button onclick="alert('My heart belongs to you 💖')">Message 3</button>
+        </div>
+
+        <div class="card">
+            <button onclick="goFinal()">Final Surprise 🎁</button>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden" id="page2">
+    <div class="container">
+        <h1 class="glow">🎂 Happy Birthday My Jenny 🎂</h1>
+
+        <div class="card">
+            <div id="typedText"></div>
+        </div>
+
+        <div class="heart">❤️❤️❤️</div>
+    </div>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+/* MUSIC PLAY (Browser Safe) */
+document.body.addEventListener("click", () => {
+    const music = document.getElementById("music");
+    music.volume = 1;
+    music.play();
+}, { once: true });
+
+function toggleMsg() {
+    document.getElementById("loveMsg").classList.toggle("hidden");
+}
+
+function goFinal() {
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.remove("hidden");
+    startTyping();
+    startConfetti();
+}
+
+/* TYPING MESSAGE */
+const text = `
+My avdatya bayko ❤️,
+
+You make my life special in ways words can barely explain.
+Every single day, your presence brings warmth to my heart,
+your smile gives me strength, and your love gives me peace.
+With you, even the simplest moments feel meaningful,
+and every day feels lighter just because you are in it.
+
+You have this beautiful way of understanding me,
+supporting me, and standing by me no matter what.
+You make me feel valued, cared for, and truly loved.
+Being with you has changed my life for the better,
+and I am grateful for you in more ways than you’ll ever know.
+
+On your birthday, I wish you endless happiness,
+good health, success, and a life filled with smiles and love.
+May every dream you hold come true,
+and may you always feel how deeply special you are.
+
+Happy Birthday My Jenny 💖
+`;
+
+let i = 0;
+function startTyping() {
+    const area = document.getElementById("typedText");
+    area.innerHTML = "";
+    i = 0;
+    const interval = setInterval(() => {
+        area.innerHTML += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(interval);
+    }, 35);
+}
+
+/* CONFETTI BURST */
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let pieces = [];
+function startConfetti() {
+    pieces = [];
+    for (let i = 0; i < 260; i++) {
+        pieces.push({
+            x: canvas.width / 2,
+            y: canvas.height / 2,
+            vx: (Math.random() - 0.5) * 10,
+            vy: (Math.random() - 1.2) * 10,
+            size: Math.random() * 6 + 4,
+            color: `hsl(${Math.random() * 360},100%,50%)`
+        });
+    }
+    animate();
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+    });
+    requestAnimationFrame(animate);
+}
+</script>
+
+</body>
+</html>
